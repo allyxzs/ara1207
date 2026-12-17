@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 1207 · Customer Service Panel</title>
+<style>
+:root{--accent:#2dd4bf;--accent2:#34d399;--bg:#041614;--panel:#0a2622;--line:rgba(255,255,255,.14);--text:#f4f7fa;--muted:#a9b8c4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2dd4bf33,transparent),var(--bg);color:var(--text)}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,38px);margin:0}.sub{color:var(--muted);margin:6px 0 0;max-width:640px}
+.langs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.langs button,.btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:99px;padding:8px 14px;font-weight:600}
+.langs button[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#101418;border-color:transparent}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;backdrop-filter:blur(8px)}
+.card h2{margin:0 0 14px;font-size:17px;letter-spacing:.04em}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric b{font-size:30px;display:block;color:var(--accent)}.metric span{color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.clock{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;background:conic-gradient(var(--accent) calc(var(--v)*1%),rgba(255,255,255,.08) 0)}.clock b{font-size:26px;display:block}.clock span{font-size:12px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(0,0,0,.18)}
+.item b{display:block}.item small{color:var(--muted);display:block;margin-top:3px;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin-top:6px}
+.ok{background:#14532d;color:#bbf7d0}.warning{background:#713f12;color:#fde68a}.critical{background:#7f1d1d;color:#fecaca}
+textarea{width:100%;min-height:130px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);padding:12px;font-family:ui-monospace,monospace}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#101418;border-color:transparent}
+footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.55}
+</style></head>
+<body><main>
+<header><div><h1 data-i18n="title"></h1><p class="sub" data-i18n="subtitle"></p></div>
+<nav class="langs" aria-label="Language"><span data-i18n="lang"></span>
+<button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></header>
+<section class="card"><h2 data-i18n="hero"></h2><div class="hero" id="hero"></div></section>
+<section class="card"><h2 data-i18n="summary"></h2><div class="metrics" id="metrics"></div></section>
+<section class="card"><h2 data-i18n="items"></h2><div id="items"></div></section>
+<section class="card"><h2 data-i18n="results"></h2>
+<label><span data-i18n="input"></span><textarea id="input" spellcheck="false"></textarea></label>
+<div class="row"><button class="btn primary" id="analyze" data-i18n="analyze"></button>
+<button class="btn" id="demo" data-i18n="demo"></button></div><p id="msg" role="status"></p></section>
+<footer><p data-i18n="privacy"></p><p data-i18n="limits"></p></footer>
+</main>
+<script id="i18n-data" type="application/json">{"en": {"title": "ARA 1207 · Customer Service Panel", "subtitle": "Your service numbers and goals, ticking on one wall.", "hero": "SLA clocks", "summary": "Indicators", "items": "Details", "demo": "Load demo", "analyze": "Analyze JSON", "input": "Paste your JSON here (same shape as the example file)", "results": "Result", "privacy": "Local and private: this page talks only to 127.0.0.1 on your machine. No account, no telemetry, no external network.", "limits": "Honest limits: indicators come only from the data you provide; this tool does not connect to your help desk and does not replace professional judgment.", "error": "Could not analyze: check the JSON shape.", "loading": "Working…", "lang": "Language", "value": "value", "level_ok": "ok", "level_warning": "warning", "level_critical": "critical", "m_periods": "Periods", "m_avg_csat_pct": "Avg CSAT %", "m_avg_sla_pct": "Avg SLA %", "m_avg_first_contact_pct": "Avg first-contact %", "m_goals_met": "Goals met (latest)", "m_goals_total": "Goals total"}, "pt": {"title": "ARA 1207 · Painel de Atendimento ao Cliente", "subtitle": "Seus números e metas de atendimento, batendo numa parede só.", "hero": "Relógios de SLA", "summary": "Indicadores", "items": "Detalhes", "demo": "Carregar demo", "analyze": "Analisar JSON", "input": "Cole seu JSON aqui (mesmo formato do arquivo de exemplo)", "results": "Resultado", "privacy": "Local e privado: esta página fala só com 127.0.0.1 na sua máquina. Sem conta, sem telemetria, sem rede externa.", "limits": "Limites honestos: os indicadores vêm só dos dados que você fornece; esta ferramenta não conecta no seu help desk e não substitui julgamento profissional.", "error": "Não consegui analisar: confira o formato do JSON.", "loading": "Trabalhando…", "lang": "Idioma", "value": "valor", "level_ok": "ok", "level_warning": "atenção", "level_critical": "crítico", "m_periods": "Períodos", "m_avg_csat_pct": "CSAT médio %", "m_avg_sla_pct": "SLA médio %", "m_avg_first_contact_pct": "Primeiro contato médio %", "m_goals_met": "Metas batidas (recente)", "m_goals_total": "Total de metas"}, "es": {"title": "ARA 1207 · Panel de Atención al Cliente", "subtitle": "Tus números y metas de atención, marcando en una sola pared.", "hero": "Relojes de SLA", "summary": "Indicadores", "items": "Detalles", "demo": "Cargar demo", "analyze": "Analizar JSON", "input": "Pega tu JSON aquí (mismo formato que el archivo de ejemplo)", "results": "Resultado", "privacy": "Local y privado: esta página habla solo con 127.0.0.1 en tu máquina. Sin cuenta, sin telemetría, sin red externa.", "limits": "Límites honestos: los indicadores vienen solo de los datos que proporcionas; esta herramienta no se conecta a tu mesa de ayuda y no sustituye el juicio profesional.", "error": "No pude analizar: revisa el formato del JSON.", "loading": "Trabajando…", "lang": "Idioma", "value": "valor", "level_ok": "ok", "level_warning": "atención", "level_critical": "crítico", "m_periods": "Períodos", "m_avg_csat_pct": "CSAT medio %", "m_avg_sla_pct": "SLA medio %", "m_avg_first_contact_pct": "Primer contacto medio %", "m_goals_met": "Metas cumplidas (reciente)", "m_goals_total": "Total de metas"}}</script>
+<script>
+const I18N=JSON.parse(document.getElementById("i18n-data").textContent);
+let lang=localStorage.getItem("ara1207-lang") || "en";
+if(!I18N[lang]) lang="en";
+let last=null;
+const $=id=>document.getElementById(id);
+function t(k){return I18N[lang][k]||k}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function itemHtml(it){return `<div class="item"><b>${esc(it.title)}</b><small>${esc(it.detail)}</small><span class="pill ${esc(it.level)}">${esc(t("level_"+it.level))} · ${esc(t("value"))} ${esc(it.value)}</span></div>`}
+function renderHero(items){
+ const hero=$("hero"); const kind="clocks";
+ if(kind==="kanban"){const groups={};items.forEach(it=>{(groups[it.group||"—"]??=[]).push(it)});
+   hero.innerHTML=Object.entries(groups).map(([g,list])=>`<div class="col"><h3>${esc(g)} (${list.length})</h3>${list.map(itemHtml).join("")}</div>`).join("");}
+ else if(kind==="queues"){hero.innerHTML=items.map(it=>`<div class="qrow"><span>${esc(it.title)}</span><div class="bar"><i style="width:${Math.min(100,Math.max(0,it.value))}%"></i></div><b>${esc(it.value)}%</b></div>`).join("");}
+ else if(kind==="clocks"){hero.innerHTML=items.map(it=>`<div class="clock" style="--v:${Math.min(100,Math.max(0,it.value))}"><div><b>${esc(it.value)}%</b><span>${esc(it.title)}</span></div></div>`).join("");}
+ else{hero.innerHTML=items.map((it,i)=>(i?'<span class="arrow">→</span>':"")+`<div class="step"><b>${esc(it.title)}</b><small style="display:block;color:var(--muted);margin-top:4px">${esc(it.detail)}</small></div>`).join("");}
+}
+function render(data){last=data;
+ $("metrics").innerHTML=Object.entries(data.summary).map(([k,v])=>`<div class="metric"><b>${esc(v)}</b><span>${esc(t("m_"+k))}</span></div>`).join("");
+ $("items").innerHTML=data.items.map(itemHtml).join(""); renderHero(data.items);}
+function applyLang(){document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ if(last) render(last);}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("ara1207-lang",lang);applyLang();});
+async function loadDemo(){$("msg").textContent=t("loading");
+ const r=await fetch("/api/demo"); const data=await r.json(); render(data);
+ $("input").value=JSON.stringify(data.input,null,2); $("msg").textContent="";}
+$("demo").onclick=()=>loadDemo().catch(()=>$("msg").textContent=t("error"));
+$("analyze").onclick=async()=>{try{$("msg").textContent=t("loading");
+ const r=await fetch("/api/report",{method:"POST",headers:{"Content-Type":"application/json"},body:$("input").value});
+ if(!r.ok) throw new Error("bad"); render(await r.json()); $("msg").textContent="";}
+ catch(e){$("msg").textContent=t("error");}};
+applyLang(); loadDemo().catch(()=>$("msg").textContent=t("error"));
+</script></body></html>
