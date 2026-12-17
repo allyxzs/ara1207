@@ -1,0 +1,5 @@
+*.rs linguist-language=Rust
+bin/ara1207 linguist-language=Rust
+tools/*.py linguist-vendored
+assets/*.svg linguist-vendored
+web/*.html linguist-vendored

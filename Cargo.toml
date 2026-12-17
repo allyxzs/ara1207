@@ -1,0 +1,18 @@
+[package]
+name = "ara1207"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 1207 Customer Service Panel - local service numbers and goals, no external crates"
+license = "MIT"
+
+[lib]
+name = "ara1207"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara1207"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
