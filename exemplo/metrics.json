@@ -1,0 +1,38 @@
+{
+  "targets": {
+    "csat_pct": 90,
+    "sla_pct": 95,
+    "first_contact_pct": 75,
+    "response_min": 30,
+    "resolution_hours": 24
+  },
+  "periods": [
+    {
+      "label": "2026-10",
+      "contacts": 1840,
+      "csat_pct": 86,
+      "sla_pct": 91,
+      "first_contact_pct": 68,
+      "response_min": 42,
+      "resolution_hours": 31
+    },
+    {
+      "label": "2026-11",
+      "contacts": 2015,
+      "csat_pct": 89,
+      "sla_pct": 94,
+      "first_contact_pct": 72,
+      "response_min": 34,
+      "resolution_hours": 26
+    },
+    {
+      "label": "2026-12",
+      "contacts": 2210,
+      "csat_pct": 92,
+      "sla_pct": 96,
+      "first_contact_pct": 78,
+      "response_min": 25,
+      "resolution_hours": 20
+    }
+  ]
+}
